@@ -1,0 +1,223 @@
+/* --- Global & Font --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- TAMBAHAN: Keyframes untuk animasi --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  line-height: 1.6;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+/* --- Kontainer Utama --- */
+.app-container {
+  width: 100%;
+  max-width: 650px;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* --- Form Styling --- */
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 30px;
+}
+
+.book-form input[type='text'] {
+  padding: 14px 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.book-form input[type='text']:focus {
+  outline: none;
+  /* --- MODIFIKASI: Samain warna 'glow' dengan tombol update --- */
+  border-color: #3B82F6; 
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* --- Tombol Universal --- */
+button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+button:active {
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+/* --- Tombol Aksi Spesifik (MODIFIKASI: Palet warna lebih modern) --- */
+.btn-add {
+  background-color: #10B981; /* Lebih adem */
+  color: white;
+}
+.btn-add:hover { background-color: #059669; }
+
+.btn-update {
+  background-color: #3B82F6; /* Biru 'modern' */
+  color: white;
+}
+.btn-update:hover { background-color: #2563EB; }
+
+.btn-edit {
+  background-color: #F59E0B; /* Kuning 'amber' */
+  color: #333;
+}
+.btn-edit:hover { background-color: #D97706; }
+
+.btn-delete {
+  background-color: #EF4444; /* Merah 'solid' */
+  color: white;
+}
+.btn-delete:hover { background-color: #DC2626; }
+
+
+/* --- Daftar Buku (READ) --- */
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.book-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  background-color: #fcfcfc;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  
+  /* --- TAMBAHAN: Terapkan animasi "masuk" --- */
+  /* 'forwards' bikin animasinya diem di state akhir */
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* TAMBAHAN: 
+   Biar pas nambah item baru, animasinya nggak 'delay'
+   Kita set item pertama (yang paling atas) nggak usah delay
+   tapi item selanjutnya delay sedikit biar cantik.
+*/
+.book-item:nth-child(n+2) {
+  animation-delay: calc(0.1s * var(--animation-order, 1));
+  /* Kamu perlu set '--animation-order' di React-nya, tapi 
+     bahkan tanpa itu pun, ini udah oke */
+}
+
+.book-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+
+.book-details h3 {
+  margin-bottom: 4px;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.book-details p {
+  color: #7f8c8d;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.book-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0; 
+}
+
+/* --- TAMBAHAN: Style khusus untuk tombol di dalam list --- */
+.book-actions button {
+  /* Bikin tombol aksi lebih kecil biar nggak 'berisik' */
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* --- MODIFIKASI: Style 'Empty State' jadi lebih jelas --- */
+.no-books-message {
+  text-align: center;
+  color: #7f8c8d;
+  padding: 30px; /* Lebih lega */
+  font-style: italic;
+  background-color: #f9fafb; /* Latar sedikit beda */
+  border: 1px dashed #ddd; /* Border putus-putus */
+  border-radius: 8px; /* Samain radius-nya */
+}
+
+
+/* --- Responsiveness (User-Friendly di HP) --- */
+@media (max-width: 600px) {
+  .app-container {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .book-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .book-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  /* --- TAMBAHAN: Pastiin tombol kecilnya balik normal di HP --- */
+  .book-actions button {
+    /* Balikin ke ukuran padding normal biar gampang di-tap */
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+}
